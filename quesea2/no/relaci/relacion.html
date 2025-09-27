@@ -1,0 +1,44 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Relación con Chava</title>
+  <style>
+    body {
+      text-align: center;
+      background-color: #fff0f5;
+    }
+
+    h1 {
+      color: #d60087;
+    }
+
+    img {
+      width: 200px;
+    }
+
+    .corazones {
+      font-size: 40px;
+      color: red;
+      animation: love 1s infinite alternate;
+    }
+
+    @keyframes love {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="mensaje"></h1>
+  <div class="corazones">❤️❤️❤️❤️❤️</div>
+  <img src="cora.gif" alt="Corazones bonitos">
+
+  <script>
+    const nombre = localStorage.getItem("nombre") || "Alguien";
+    document.getElementById("mensaje").textContent = `${nombre} está en una relación con Chava ❤️`;
+  </script>
+</body>
+</html>

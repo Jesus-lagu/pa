@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panesito</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', sans-serif;
+      text-align: center;
+      background-color: #fff0e1;
+    }
+
+    h1 {
+      color: #c1440e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .stars {
+      color: gold;
+      font-size: 30px;
+      animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #ffd27f;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    img {
+      width: 200px;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>¡Hola Amigito! 🥐</h1>
+  <p>¿Cómo te llamas?</p>
+  <input type="text" id="nombre" placeholder="Escribe tu nombre aquí">
+  <br><br>
+  <button onclick="mostrarPregunta()">Siguiente</button>
+
+  <div id="pregunta" style="display:none;">
+    <h2>¿Me compras un pan? 😋</h2>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <img src="img/pan.jpg" alt="Pan delicioso">
+    <br>
+    <a href="quesea2/que_sea2.html"><button onclick="redirigir(true)">Sí</button></a>
+    <a href="nop/chava.html"> <button onclick="redirigir(false)">No</button>
+  </div>
+</a>
+   
+  <script>
+    function mostrarPregunta() {
+      const nombre = document.getElementById('nombre').value.trim();
+      if (!nombre) {
+        alert('Por favor, escribe tu nombre');
+        return;
+      }
+      localStorage.setItem("nombre", nombre);
+      document.getElementById('pregunta').style.display = 'block';
+    }
+
+   
+    
+  </script>
+</body>
+</html>
